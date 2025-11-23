@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    {% extends 'post.html' %}
+</head>
+<body>
+{% block content %}
+
+<p>Logged out!</p>
+
+    <a href="{% url 'login' %}"> Нажмите чтобы снова войти</a>
+
+{% endblock content  %}
+</body>
+</html>

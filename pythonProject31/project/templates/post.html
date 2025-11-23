@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}"><link>
+</head>
+<body>
+<header class="header-container">
+  <div ><a href="/app/" class="header">Главная страница</a></div>
+  <div ><a href="/app/rules" class="rules">Правила сайта</a></div>
+  <div ><a href="/app/post/create/" class="rules">Создать объявление</a></div>
+  {% if user.is_authenticated %}
+      <div ><a href="{% url 'profile' user.pk  %}" class="rules">Профиль</a></div>
+      <div ><a href="/app/chat/my-chats/" class="rules">Чаты</a></div>
+      <div>
+          <form action="{% url 'logout' %}" method="post">
+              {% csrf_token %}
+              <button type="submit" class="btn-rules" >Выйти</button>
+          </form>
+      </div>
+      <div class="rules">Ваше имя: {{  user.get_username }}</div>
+{#      <a href="{% url 'logout' %}" class="rules" methods="post">Выйти</a></div>#}
+  {% else %}
+  <div ><a href="{% url 'login' %}" class="rules">Войти</a></div>
+  <div ><a href="{% url 'register' %}" class="rules">Регистрация</a></div>
+  {% endif %}
+</header>
+</body>
+{% block content %}
+
+           {% endblock content %}
+</html>

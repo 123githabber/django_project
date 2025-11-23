@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    {% extends 'post.html' %}
+
+</head>
+<body>
+
+{% block content %}
+
+{% load static %}
+<div class="post-container">
+    <div class="post-left">
+        <div class="desc">
+            <div class="name">{{ post.title }}</div>
+            <div class="info">{{ post.price }}</div>
+        </div>
+        <div class="">
+             <img src="{{ post.image_path }}" class="post-img" alt="">
+        </div>
+    </div>
+    <div class="post-right">
+        <a href="{% url 'profile' user.id %}">
+        <div class="author">
+            <div>
+                <img class="author-img" src="{% static 'img/pictureClient-active-black.svg' %}" alt="">
+            </div>
+            <div>
+                <div class="author-name">{{ user.username }}</div>
+                <div class="author-date">Аккаунт с {{ user.created_at}}</div>
+            </div>
+        </div>
+        </a>
+        <div>
+            <form action="/app/chat/create/" method="post">
+                {% csrf_token %}
+{#                <input type="hidden" name="chat_with" value="{{ user.id }}">#}
+                <button class="btn-primary">Позвонить</button>
+                <button class="btn-secondary">Написать</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+<div class="post-description">{{ post.description }} </div>
+<div class="post-date">{{ post.created_at }}</div>
+</body>
+{% endblock content %}
+</html>

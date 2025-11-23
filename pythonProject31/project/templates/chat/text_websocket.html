@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+ <h1>WebSocket Test</h1>
+    <input type="text" id="messageInput">
+    <button onclick="sendMessage()">Send</button>
+    <div id="messages"></div>
+
+    <script>
+        var socket = new WebSocket('ws://' + window.location.host + '/ws/test/');
+
+        socket.onmessage = function(event) {
+            var messages = document.getElementById('messages')
+            var message = document.createElement('p')
+            message.textContent = 'Received: ' + event.data;
+            messages.appendChild(message)
+        };
+
+        function sendMessage() {
+            var messageInput = document.getElementById('messageInput');
+            var message = messageInput.value;
+            socket.send(JSON.stringify({'message': message}));
+            messageInput.value = '';
+        }
+    </script>
+</body>
+</html>

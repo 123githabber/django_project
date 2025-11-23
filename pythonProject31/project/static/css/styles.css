@@ -1,0 +1,156 @@
+*{
+margin: 0;
+}
+
+
+.container {
+display:grid;
+grid-template-columns: repeat(4, 1fr);
+grid-auto-flow: row;
+max-width: 1200px;
+gap: 20px;
+justify-content: center;
+margin: 0 auto;
+
+}
+
+.card {
+width:200px;
+}
+
+.header {
+color: green;
+font-size: 20px;
+}
+
+.img {
+width:200px;
+height:200px;
+border-radius:20px;
+
+}
+
+.name{
+color: blue;
+font-size: 20px;
+margin-bottom: 5px;
+}
+
+a {
+text-decoration:none;
+}
+
+.info {
+color: black;
+margin-bottom: 3px;
+}
+
+.city {
+color:gray;
+font-size:12px;
+}
+
+.date {
+color:gray;
+font-size:12px;
+}
+
+.post-container {
+display:flex;
+}
+
+.center {
+text-align: center;
+}
+
+.post-container {
+display:flex;
+justify-content: center;
+margin-top: 50px;
+}
+
+.post-img {
+margin-top: 10px;
+width: 100%;
+border-radius: 20px;
+}
+
+.author-name {
+font-size: 20px;
+font-weight: 700;
+}
+
+.author-date{
+font-size:14px;
+}
+
+.author {
+display: flex;
+gap: 10px;
+margin-bottom:10px;
+}
+
+.author-img {
+width: 40px;
+}
+
+.btn-primary {
+padding: 5px 30px;
+color:white;
+background-color:green;
+border-radius: 50px;
+border: none;
+cursor: pointer;
+}
+
+.btn-secondary {
+padding: 5px 30px;
+color:white;
+background-color:blue;
+border-radius: 50px;
+border: none;
+cursor: pointer;
+}
+
+.post-description {
+margin-top: 30px;
+text-align: center;
+}
+
+.post-date {
+margin-top: 30px;
+text-align: center;
+color:grey;
+}
+
+.header-container {
+display: flex;
+margin-bottom: 40px;
+margin-top: 20px;
+align-items: center;
+justify-content: center;
+gap: 20px;
+}
+
+.rules {
+font-size: 20px;
+color: green;
+}
+
+.btn-rules {
+font-size: 20px;
+color: green;
+border: none;
+background: none;
+font-family: "Times New Roman";
+cursor: pointer;
+}
+
+.btn-rules:hover {
+    cursor: pointer;
+}
+
+
+
+
+

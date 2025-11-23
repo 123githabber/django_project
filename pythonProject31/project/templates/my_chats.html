@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+     {% extends 'post.html' %}}
+</head>
+<body>
+{% block content %}
+
+{% for chat in chats %}
+<a href="{% url 'show_chat' chat.id  %}">
+<div>
+
+
+{{ chat.id }}
+{{ chat.chat_with }}
+{{ chat.created_at }}
+{{ chat.user_id_id }}
+
+
+</div>
+</a>
+{% endfor %}
+
+{% endblock content %}
+</body>
+</html>

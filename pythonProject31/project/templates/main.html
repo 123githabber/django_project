@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends 'post.html' %}
+{% block content %}
+
+{% load static %}
+
+
+<div class="container">
+{% for item in items %}
+  <a href="{% url 'post_detail' pk=item.pk %}">
+    <div class="card">
+    <img src="{{ item.image_path }}" alt="" class="img">
+    <div class="name">{{ item.title }}</div>
+      <div class="info">{{ item.description }}</div>
+      <div class="city">{{ item.price }}</div>
+      <div class="date">{{ item.created_at }}</div>
+  </div>
+  </a>
+
+
+{% endfor %}
+ </div>
+
+<div class="container">
+  <a href="/app/post/1">
+    <div class="card">
+    <img src="{% static 'img/0_image.webp' %}" alt="" class="img">
+    <div class="name">{{ Post.title }}</div>
+      <div class="info">Нашлись</div>
+      <div class="city">Казань</div>
+      <div class="date">Вчера, 11:00</div>
+  </div>
+  </a>
+
+  <a href="/app/post/2">
+    <div class="card">
+    <img src="{% static 'img/0_image (1).webp' %}" alt="" class="img">
+    <div class="name">Вакцинация в Казани</div>
+      <div class="info">2900 за услугу</div>
+      <div class="city">Казань</div>
+      <div class="date">8 октября, 0:00</div>
+  </div>
+  </a>
+
+  <a href="/app/post/3">
+    <div class="card">
+    <img src="{% static 'img/0_image (2).webp' %}" alt="" class="img">
+    <div class="name">Выгул собак</div>
+      <div class="info">1500 за услугу</div>
+      <div class="city">Казань</div>
+      <div class="date">8 октября, 0:00</div>
+  </div>
+  </a>
+
+  <a href="/app/post/4">
+    <div class="card">
+    <img src="{% static 'img/0_image (3).webp' %}" alt="" class="img">
+    <div class="name">Зоогостиница</div>
+      <div class="info">930</div>
+      <div class="city">Казань</div>
+      <div class="date">8 октября, 0:00</div>
+  </div>
+  </a>
+
+</div>
+</body>
+{% endblock content %}
+</html>

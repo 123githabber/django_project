@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    {% extends 'post.html' %}
+</head>
+<body>
+
+{% block content %}
+
+{% load static %}
+<div class="post-container">
+    <div class="post-left">
+        <div class="desc">
+            <div class="name">Выгул собак в Казани</div>
+            <div class="info">От 1500 за услугу</div>
+        </div>
+        <div class="post-img">
+             <img src="{% static 'img/0_image (2).webp' %}" class="post-img" alt="">
+        </div>
+    </div>
+    <div class="post-right">
+        <div class="author">
+            <div>
+                <img class="author-img" src="{% static 'img/pictureClient-active-black.svg' %}" alt="">
+            </div>
+            <div>
+                <div class="author-name">Леонид</div>
+                <div class="author-date">Аккаунт с 13 августа 2024</div>
+            </div>
+        </div>
+        <div>
+            <a href="" class="btn-primary">Позвонить</a>
+            <a href="" class="btn-secondary">Написать</a>
+        </div>
+    </div>
+
+</div>
+<div class="post-description">Выгул собак в Казани </div>
+<div class="post-date">8 октября в 0:00</div>
+</body>
+{% endblock content %}
+
+</html>

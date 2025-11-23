@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    {% extends 'post.html' %}
+
+</head>
+<body>
+
+{% block content %}
+
+{% load static %}
+<div class="post-container">
+    <div class="post-left">
+        <div class="desc">
+            <div class="name">Кира</div>
+            <div class="info">Нашлись</div>
+        </div>
+        <div class="post-img">
+             <img src="{% static 'img/0_image.webp' %}" class="post-img" alt="">
+        </div>
+    </div>
+    <div class="post-right">
+        <div class="author">
+            <div>
+                <img class="author-img" src="{% static 'img/pictureClient-active-black.svg' %}" alt="">
+            </div>
+            <div>
+                <div class="author-name">Алена</div>
+                <div class="author-date">Аккаунт с 26 сентября 2025</div>
+            </div>
+        </div>
+        <div>
+            <a href="" class="btn-primary">Позвонить</a>
+            <a href="" class="btn-secondary">Написать</a>
+        </div>
+    </div>
+
+</div>
+<div class="post-description">Отдам в добрые руки ласкового, милого котенка. Пока на передержке у нас, но в доме кошка. Долго держать не можем. </div>
+<div class="post-date">Вчера в 11:00</div>
+</body>
+{% endblock content %}
+</html>

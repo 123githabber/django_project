@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    {% extends 'post.html' %}
+</head>
+<body>
+{% block content %}
+
+Id:{{ profile.id }} <p></p>
+Username:{{ profile.username }} <p></p>
+Email:{{ profile.email }} <p></p>
+Phone:{{ profile.phone }} <p></p>
+Password:{{ profile.password_hash }} <p></p>
+Created_at:{{ profile.created_at }} <p></p>
+
+<div class="container">
+{% for item in items %}
+  <a href="{% url 'post_detail' pk=item.pk %}">
+    <div class="card">
+    <img src="{{ item.image_path }}" alt="" class="img">
+    <div class="name">{{ item.title }}</div>
+      <div class="info">{{ item.description }}</div>
+      <div class="city">{{ item.price }}</div>
+      <div class="date">{{ item.created_at }}</div>
+  </div>
+  </a>
+
+
+{% endfor %}
+ </div>
+
+
+{% endblock content %}
+</body>
+</html>
