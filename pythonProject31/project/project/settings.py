@@ -140,8 +140,13 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
 LOGIN_REDIRECT_URL = '/app'
+LOGIN_URL = '/auth/login/'
 
 ASGI_APPLICATION = 'project.asgi.application'
 
 DEFAULT_USER_MODEL = 'first_app.UserImpl'
 AUTH_USER_MODEL = 'first_app.UserImpl'
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+]

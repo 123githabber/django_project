@@ -21,7 +21,7 @@ urlpatterns = [
 
     path('auth/register', register, name='register'),
 
-    path('', main),
+    path('', main, name='main'),
     path('rules', rules),
     path('post/create/', create_post),
 

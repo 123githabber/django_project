@@ -49,6 +49,7 @@ def create_post(request):
         user_id = User.objects.get(id = request.user.id).id
         image_path = request.POST['image_path']
         Post.objects.create(title=title, description=description, price=price, user_id_id=user_id, image_path=image_path)
+        return redirect(reverse('main'))
     return render(request, 'create_post.html', {'form': form})
 
 
@@ -94,7 +95,7 @@ def register(request):
             phone = form.cleaned_data['phone']
             if UserImpl.objects.filter(username=username).exists():
                 raise forms.ValidationError("Username already exists!")
-            user = UserImpl.objects.create(username=username, password=password, email=email, phone=phone)
+            user = UserImpl.objects.create_user(username=username, password=password, email=email, phone=phone)
             if user is not None:
                 login(request, user)
             messages.success(request, f'Аккаунт создан для {username}! Добро пожаловать!')
