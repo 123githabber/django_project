@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    {% extends 'post.html' %}
+</head>
+<body>
+{% block content %}
+<form action="" method="post">
+{% csrf_token %}
+{{ post_form }}
+<input type="submit" value="Изменить Объявление">
+</form>
+{% endblock content %}
+</body>
+</html>

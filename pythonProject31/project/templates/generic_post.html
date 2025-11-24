@@ -28,18 +28,30 @@
                 <img class="author-img" src="{% static 'img/pictureClient-active-black.svg' %}" alt="">
             </div>
             <div>
-                <div class="author-name">{{ user.username }}</div>
+
+                <div class="author-name">{{ owner.username }}</div>
                 <div class="author-date">Аккаунт с {{ user.date_joined}}</div>
             </div>
         </div>
         </a>
         <div>
+            {% if owner.id == user.id %}
+                <form action="/app/post/redact" method="get">
+                {% csrf_token %}
+                <button class="btn-primary">Редактировать</button>
+                </form>
+                <form  action="/app/post/delete" method="post">
+                {% csrf_token %}
+                <button class="btn-secondary">Удалить</button>
+                </form>
+            {% else %}
             <form action="/app/chat/create/" method="post">
                 {% csrf_token %}
 {#                <input type="hidden" name="chat_with" value="{{ user.id }}">#}
                 <button class="btn-primary">Позвонить</button>
                 <button class="btn-secondary">Написать</button>
             </form>
+            {% endif %}
         </div>
     </div>
 

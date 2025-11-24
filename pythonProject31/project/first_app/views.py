@@ -25,9 +25,10 @@ def main(request):
 
 def post_detail(request, pk):
     post = get_object_or_404(Post, pk=pk)
-    user = UserImpl.objects.get(id=post.user_id_id)
-    context = {'post': post, 'user': user}
-    request.session['chat_with'] = user.id
+    owner = UserImpl.objects.get(id=post.user_id_id)
+    context = {'post': post, 'owner': owner}
+    request.session['chat_with'] = owner.id
+    request.session['post_id'] = post.id
     return render(request, 'generic_post.html', context)
 
 
@@ -126,3 +127,43 @@ def test_websocket(request, chat_id):
     messages = Message.objects.filter(chat_id_id=chat_id).select_related('user_id').order_by('created_at')
     context = {'chat': chat, 'messages': messages}
     return render(request,'chat/text_websocket.html', context)
+
+
+def delete_post(request):
+    if request.method == 'POST':
+        post_id = request.session.get('post_id')
+        Post.objects.filter(id=post_id).delete()
+        return redirect('/app/')
+
+
+def redact_post(request):
+    post = Post.objects.get(id=request.session.get('post_id'))
+
+    if post.user_id_id != request.user.id:
+        return redirect('/app/')
+    initial_data = {'title': post.title, 'description': post.description, 'price': post.price,
+                    'image_path': post.image_path}
+    post_form = PostForm(initial=initial_data)
+    if request.method == 'POST':
+        post_form = PostForm(request.POST)
+        if post_form.is_valid():
+            Post.objects.filter(id=request.session.get('post_id')).update(title=post_form.cleaned_data['title'],description=post_form.cleaned_data['description'],price=post_form.cleaned_data['price'],image_path=post_form.cleaned_data['image_path'])
+            return render(request,'redact_post.html', {'post_form': post_form})
+
+    return render(request, 'redact_post.html', {'post_form': post_form})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

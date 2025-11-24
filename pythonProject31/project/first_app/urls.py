@@ -1,6 +1,6 @@
 from django.urls import path, include
 from .views import main
-from .views import post_detail
+from .views import post_detail, delete_post, redact_post
 from .views import post1
 from .views import post2
 from .views import post3
@@ -31,11 +31,15 @@ urlpatterns = [
 
     path('post/<int:pk>/', post_detail, name='post_detail'),
 
+    path('post/delete', delete_post, name='post_detele'),
+
+    path('post/redact', redact_post, name='redact_post'),
+
     path('profile/<int:id>/', profile, name='profile'),
 
     path('chat/my-chats/', my_chats, name='my_chats'),
 
     path('post/', post),
 
-    path('test/', test_websocket, name='test_websocket'),
+
 ]
