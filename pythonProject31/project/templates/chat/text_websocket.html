@@ -3,15 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    {% extends 'post.html' %}
 </head>
 <body>
+{% block content %}
  <h1>WebSocket Test</h1>
     <input type="text" id="messageInput">
     <button onclick="sendMessage()">Send</button>
     <div id="messages"></div>
 
     <script>
-        var socket = new WebSocket('ws://' + window.location.host + '/ws/chat/' + {{ chat.chat_id }} + '/');
+        var socket = new WebSocket('ws://' + window.location.host + '/ws/chat/' + {{ chat.id }} + '/');
 
         socket.onmessage = function(event) {
             var messages = document.getElementById('messages')
@@ -23,9 +25,10 @@
         function sendMessage() {
             var messageInput = document.getElementById('messageInput');
             var message = messageInput.value;
-            socket.send(JSON.stringify({'message': message}));
+            socket.send(JSON.stringify({'message': message , 'username': '{{ user.username }}'}));
             messageInput.value = '';
         }
     </script>
 </body>
+{% endblock content %}
 </html>
