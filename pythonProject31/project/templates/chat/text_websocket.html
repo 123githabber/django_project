@@ -12,6 +12,15 @@
     <button onclick="sendMessage()">Send</button>
     <div id="messages"></div>
 
+    {% for message in messages %}
+    <script>
+    var messages = document.getElementById('messages')
+    var message = document.createElement('p')
+    message.textContent = 'Recieved:' + ' ' +  '{"message": "' + '{{ message.message }}' + '", "username": "' + '{{ message.user_id.username }}' + '"}'
+    messages.appendChild(message)
+    </script>
+    {% endfor %}
+
     <script>
         var socket = new WebSocket('ws://' + window.location.host + '/ws/chat/' + {{ chat.id }} + '/');
 

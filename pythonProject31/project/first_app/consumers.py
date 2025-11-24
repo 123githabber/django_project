@@ -9,7 +9,7 @@ class ChatConsumer(WebsocketConsumer):
         self.room_name = str(self.scope['url_route']['kwargs']['chat_id'])
         self.room_group_name = f'chat_{self.room_name}'
         self.user = self.scope["user"]
-
+        self.chat_id = self.scope['url_route']['kwargs']['chat_id']
         # Используем async_to_sync для синхронного кода
         async_to_sync(self.channel_layer.group_add)(
             self.room_group_name,
@@ -54,11 +54,11 @@ class ChatConsumer(WebsocketConsumer):
 
     def save_message(self, message):
         try:
-            room = Chat.objects.get(pk=self.room_name)
+            room = Chat.objects.get(pk=self.chat_id)
             Message.objects.create(
-                chat=room,
+                chat_id_id=self.room_name,
                 message=message,
-                user=self.user
+                user_id_id=self.user.id
             )
             print("💾 Message saved to database")
         except Exception as e:

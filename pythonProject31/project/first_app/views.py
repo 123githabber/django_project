@@ -2,7 +2,7 @@ from gc import get_objects
 from django.contrib import messages
 # Create your views here.
 from django.shortcuts import render,redirect
-from .models import Post, UserImpl, Chat
+from .models import Post, UserImpl, Chat, Message
 from django.shortcuts import get_object_or_404
 from .forms import PostForm, RegistrationForm
 from django.views import View
@@ -14,6 +14,7 @@ from django.urls import reverse
 from django.db.models import Q
 from django.core.exceptions import PermissionDenied
 from django.contrib.auth import get_user_model
+from django.core  import serializers
 User = get_user_model()
 
 def main(request):
@@ -122,5 +123,6 @@ def rules(request):
 
 def test_websocket(request, chat_id):
     chat = get_object_or_404(Chat, pk=chat_id)
-    context = {'chat': chat}
+    messages = Message.objects.filter(chat_id_id=chat_id).select_related('user_id').order_by('created_at')
+    context = {'chat': chat, 'messages': messages}
     return render(request,'chat/text_websocket.html', context)
