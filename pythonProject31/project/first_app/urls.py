@@ -27,7 +27,7 @@ urlpatterns = [
 
     path('chat/create/', create_chat, name='create_chat'),
 
-    path('chat/<int:chat_id>/', show_chat, name='show_chat'),
+    path('chat/<int:chat_id>/', test_websocket, name='show_chat'),
 
     path('post/<int:pk>/', post_detail, name='post_detail'),
 

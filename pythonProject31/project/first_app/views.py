@@ -119,5 +119,7 @@ def rules(request):
     return render(request, 'rules.html')
 
 
-def test_websocket(request):
-    return render(request,'chat/text_websocket.html')
+def test_websocket(request, chat_id):
+    chat = get_object_or_404(Chat, pk=chat_id)
+    context = {'chat': chat}
+    return render(request,'chat/text_websocket.html', context)

@@ -11,7 +11,7 @@
     <div id="messages"></div>
 
     <script>
-        var socket = new WebSocket('ws://' + window.location.host + '/ws/test/');
+        var socket = new WebSocket('ws://' + window.location.host + '/ws/chat/' + {{ chat.chat_id }} + '/');
 
         socket.onmessage = function(event) {
             var messages = document.getElementById('messages')
