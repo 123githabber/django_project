@@ -13,7 +13,8 @@ from django.contrib.auth.models import User
 from django.urls import reverse
 from django.db.models import Q
 from django.core.exceptions import PermissionDenied
-
+from django.contrib.auth import get_user_model
+User = get_user_model()
 
 def main(request):
     items = Post.objects.all().order_by('-created_at')
@@ -88,13 +89,12 @@ def register(request):
         form = RegistrationForm(request.POST)
         if form.is_valid():
             username = form.cleaned_data['username']
-            password_hash = form.cleaned_data['password']
+            password = form.cleaned_data['password']
             email = form.cleaned_data['email']
             phone = form.cleaned_data['phone']
             if UserImpl.objects.filter(username=username).exists():
                 raise forms.ValidationError("Username already exists!")
-            UserImpl.objects.create(username=username, password_hash=password_hash, email=email, phone=phone)
-            user = User.objects.create_user(username=username, password=password_hash, email=email)
+            user = UserImpl.objects.create(username=username, password=password, email=email, phone=phone)
             if user is not None:
                 login(request, user)
             messages.success(request, f'Аккаунт создан для {username}! Добро пожаловать!')

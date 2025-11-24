@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import AbstractUser
 
 # Create your models here.
 
@@ -12,12 +13,8 @@ class Model(models.Model):
 
 
 
-class UserImpl(models.Model):
-    username = models.CharField(max_length=50)
-    email = models.CharField(max_length=50)
+class UserImpl(AbstractUser):
     phone = models.CharField(max_length=50)
-    password_hash = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
     image_path = models.ImageField(upload_to='img/', default='https://www.shutterstock.com/image-vector/avatar-gender-neutral-silhouette-vector-600nw-2470054311.jpg', max_length=200)
 
 class Post(models.Model):

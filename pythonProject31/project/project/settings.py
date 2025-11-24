@@ -142,3 +142,6 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 LOGIN_REDIRECT_URL = '/app'
 
 ASGI_APPLICATION = 'project.asgi.application'
+
+DEFAULT_USER_MODEL = 'first_app.UserImpl'
+AUTH_USER_MODEL = 'first_app.UserImpl'

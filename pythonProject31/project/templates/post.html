@@ -10,8 +10,8 @@
 <header class="header-container">
   <div ><a href="/app/" class="header">Главная страница</a></div>
   <div ><a href="/app/rules" class="rules">Правила сайта</a></div>
-  <div ><a href="/app/post/create/" class="rules">Создать объявление</a></div>
   {% if user.is_authenticated %}
+      <div ><a href="/app/post/create/" class="rules">Создать объявление</a></div>
       <div ><a href="{% url 'profile' user.pk  %}" class="rules">Профиль</a></div>
       <div ><a href="/app/chat/my-chats/" class="rules">Чаты</a></div>
       <div>
