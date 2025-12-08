@@ -1,0 +1,6 @@
+django
+daphne
+channels
+dotenv
+psycopg2
+Pillow

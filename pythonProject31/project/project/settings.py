@@ -85,7 +85,7 @@ DATABASES = {
         'NAME': 'postgres',
         'USER': 'postgres',
         'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST': 'localhost',
+        'HOST': 'host.docker.internal',
         'PORT': '5432',
         'client_encoding': 'utf8',
         "OPTIONS": {
